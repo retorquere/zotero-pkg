@@ -21,7 +21,7 @@
       packages = forAllSystems (system:
         let
           pkgs = nixpkgs.legacyPackages.${system};
-        in {
+        in nixpkgs.lib.optionalAttrs (builtins.hasAttr system data.release) {
           zotero = pkgs.callPackage ./zotero-bin.nix {
             binName = "zotero";
             version = data.release.${system}.version;
@@ -29,14 +29,14 @@
             sha256 = data.release.${system}.hash;
           };
 
+          default = self.packages.${system}.zotero;
+        } // nixpkgs.lib.optionalAttrs (builtins.hasAttr system data.beta) {
           zotero-beta = pkgs.callPackage ./zotero-bin.nix {
             binName = "zotero-beta";
             version = data.beta.${system}.version;
             url = data.beta.${system}.url;
             sha256 = data.beta.${system}.hash;
           };
-
-          default = self.packages.${system}.zotero;
         }
       );
     };

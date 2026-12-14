@@ -110,6 +110,8 @@ The install.sh is convenient, but there's a risk to running random scripts from 
 
 This project now also offers experimental Nix packages.
 
+Stable and beta packages are available only for architectures listed in Zotero's corresponding download channel. The publish workflow builds and caches the available packages, retrying on each run even when versions have not changed.
+
 If you don't have Nix on your system yet, you need to set it up first. Nix works on any Linux distribution (Fedora, Ubuntu, etc.) and macOS.
 
 - Install Nix: Follow the [Official installation instructions](https://nixos.org/download/#nix-install-linux)

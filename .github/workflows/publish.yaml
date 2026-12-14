@@ -179,20 +179,19 @@ jobs:
           platforms: arm64,armhf,i386
 
       - name: Build and Push
-        if: steps.update.outputs.changed == 'true'
         run: |
+          set -o pipefail
+          targets=$(nix eval .#packages --accept-flake-config --json \
+            --apply 'builtins.mapAttrs (_: packages: builtins.attrNames (builtins.removeAttrs packages [ "default" ]))' \
+            | jq -r 'to_entries[] | .key as $system | .value[] | ".#packages.\($system).\(.)"')
+          mapfile -t targets <<< "$targets"
+          nix build "${targets[@]}" --accept-flake-config --json \
+            | jq -r '.[].outputs.out' | cachix push retorquere
+
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add nix.json
           git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update zotero versions" && git push)
-          set -o pipefail
-          nix build .#packages.x86_64-linux.zotero \
-                    .#packages.x86_64-linux.zotero-beta \
-                    .#packages.aarch64-linux.zotero \
-                    .#packages.aarch64-linux.zotero-beta \
-                    .#packages.i686-linux.zotero \
-                    .#packages.i686-linux.zotero-beta \
-                    --accept-flake-config --json | jq -r '.[].outputs.out' | cachix push retorquere
 
   nix-test:
     needs: nix
