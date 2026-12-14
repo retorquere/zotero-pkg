@@ -131,6 +131,8 @@ async function main() {
     }
   }
 
+  updated = updated || (await fs.readdir(repo)).some(asset => asset.endsWith('.deb') && !keep.has(asset))
+
   updated = updated || [
     'InRelease',
     'Packages',

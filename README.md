@@ -148,6 +148,8 @@ nix profile add "github:retorquere/zotero-pkg#zotero"
 
 # Developers
 
+The Debian publisher removes cached `.deb` files no longer listed by Zotero's download channels and republishes the repository even when no new package needs building.
+
 To rebuild this repo you need:
 
 * a deb-based system (I use Ubuntu)
