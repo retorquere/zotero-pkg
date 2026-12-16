@@ -2,15 +2,15 @@
   "beta": {
     "aarch64-linux": {
       "arch": "aarch64-linux",
-      "hash": "sha256-AvtxgWXPpKji1PynC5RA8Pj9JsTAsTcsWafcJSAgWmw=",
-      "url": "https://download.zotero.org/client/beta/11.0-beta.11%2B301205bfe/Zotero-11.0-beta.11%2B301205bfe_linux-arm64.tar.xz",
-      "version": "11.0.11+301205bfe"
+      "hash": "sha256-47pZQYOdJGbjHOOdhEFlZLk0cWnGkjLtUWN1ymd+Gmk=",
+      "url": "https://download.zotero.org/client/beta/11.0-beta.13%2Bef6c373e3/Zotero-11.0-beta.13%2Bef6c373e3_linux-arm64.tar.xz",
+      "version": "11.0.13+ef6c373e3"
     },
     "x86_64-linux": {
       "arch": "x86_64-linux",
-      "hash": "sha256-T2E1zdOHkawS8QSiSTasr3aZncv25yXm0fUsqqYcXEg=",
-      "url": "https://download.zotero.org/client/beta/11.0-beta.11%2B301205bfe/Zotero-11.0-beta.11%2B301205bfe_linux-x86_64.tar.xz",
-      "version": "11.0.11+301205bfe"
+      "hash": "sha256-M4SnZgtkbx238N1xG5Bb4tix7V2l/O2eKcXrvSSUiQg=",
+      "url": "https://download.zotero.org/client/beta/11.0-beta.13%2Bef6c373e3/Zotero-11.0-beta.13%2Bef6c373e3_linux-x86_64.tar.xz",
+      "version": "11.0.13+ef6c373e3"
     }
   },
   "release": {
