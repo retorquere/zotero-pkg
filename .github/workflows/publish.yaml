@@ -70,11 +70,9 @@ jobs:
       run: echo publish=${{ steps.rebuild.outputs.updated }}
 
     - name: install rclone
-      if: steps.rebuild.outputs.updated == 'true'
       run: curl https://rclone.org/install.sh | sudo bash
 
     - name: configure rclone
-      if: steps.rebuild.outputs.updated == 'true'
       run: |
         mkdir -p ~/.config/rclone
         cat <<EOF > ~/.config/rclone/rclone.conf
@@ -92,6 +90,12 @@ jobs:
       run: |
         rclone sync apt b2-apt-package-archive:apt-package-archive -v
         rclone cleanup b2-apt-package-archive:apt-package-archive -v
+
+    - name: build index and warm CDN cache
+      run: node warm.js
+
+    - name: publish index
+      run: rclone copy apt b2-apt-package-archive:apt-package-archive --include "/index.html" --include "/index.css" -v
 
     - name: generate cache content hash
       if: steps.rebuild.outputs.updated == 'true'

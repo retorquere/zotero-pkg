@@ -25,15 +25,6 @@ function banner(s, c = '*') {
   console.log(Chalk.bgBlack(amber(c.repeat(msg.length))))
 }
 
-function humanReadable(size) {
-  const units = ['B', 'KiB', 'MiB', 'GiB', 'TiB']
-  while (size >= 1024 && units[1]) {
-    size /= 1024
-    units.shift()
-  }
-  return `${size.toFixed(1)} ${units[0]}`
-}
-
 async function main() {
   let maintainer = ''
   const repo = Path.resolve('apt')
@@ -140,8 +131,6 @@ async function main() {
     'Release',
     'Release.gpg',
     'by-hash',
-    'index.css',
-    'index.html',
     'zotero-archive-keyring.pgp',
   ].find(asset => !existsSync(Path.join(repo, asset))) || false
 
@@ -194,25 +183,6 @@ async function main() {
     }
 
     await fs.copyFile('../zotero-archive-keyring.gpg', 'zotero-archive-keyring.pgp')
-
-    banner('building index', '=')
-    await fs.copyFile('../README.css', 'index.css')
-    const readme = await fs.readFile('../README.md', 'utf8')
-
-    let md = `% Zotero packages for Debian-based systems\n${readme}\n\n`
-    md += '| File name | Size |\n| --------- | ---- |\n'
-
-    const files = (await fs.readdir('.')).filter(f => !f.match(/^index\./))
-    for (const name of files.sort()) {
-      const s = await fs.stat(name)
-      if (s.isFile()) {
-        md += `| [${name}](${encodeURIComponent(name)}) | ${humanReadable(s.size)} |\n`
-      }
-    }
-
-    await fs.writeFile('index.md', md)
-    run('pandoc', ['--standalone', '--css=index.css', '-i', 'index.md', '-o', 'index.html'])
-    await fs.unlink('index.md')
   }
 
   if (process.env.GITHUB_ACTIONS === 'true') {
